@@ -1,0 +1,88 @@
+@host = http://localhost:3000
+@authorId = 2
+@postId = 2
+
+
+#######################################################
+#                      AUTHORS
+#######################################################
+
+### 1) OBTENER TODOS LOS AUTORES
+# Devuelve el listado completo de autores del blog.
+GET {{host}}/api/authors
+
+### 2) OBTENER UN AUTOR POR ID
+# Recupera los datos de un autor concreto usando su id.
+GET {{host}}/api/authors/{{authorId}}
+
+### 3) CREAR UN NUEVO AUTOR
+# Crea un autor nuevo en la base de datos con nombre, email e imagen de ejemplo.
+POST {{host}}/api/authors
+Content-Type: application/json
+
+{
+  "name": "Autor de Prueba",
+  "email": "autor.prueba@example.com",
+  "image": "https://example.com/autor-prueba.jpg"
+}
+
+### 4) ACTUALIZAR UN AUTOR EXISTENTE
+# Actualiza los datos de un autor ya existente identificado por su id.
+PUT {{host}}/api/authors/{{authorId}}
+Content-Type: application/json
+
+{
+  "name": "Autor Actualizado",
+  "email": "autor.actualizado@example.com",
+  "image": "https://example.com/autor-actualizado.jpg"
+}
+
+### 5) ELIMINAR UN AUTOR POR ID
+# Elimina un autor concreto de la base de datos.
+DELETE {{host}}/api/authors/{{authorId}}
+
+
+
+#######################################################
+#                       POSTS
+#######################################################
+
+### 6) OBTENER TODOS LOS POSTS
+# Devuelve todos los posts del blog junto con la información de su autor.
+GET {{host}}/api/posts
+
+### 7) OBTENER UN POST POR ID
+# Recupera un post concreto (incluyendo los datos del autor) usando su id.
+GET {{host}}/api/posts/{{postId}}
+
+### 8) OBTENER TODOS LOS POSTS DE UN AUTOR
+# Devuelve todos los posts escritos por un autor concreto.
+GET {{host}}/api/posts/author/{{authorId}}
+
+### 9) CREAR UN NUEVO POST
+# Crea un nuevo post literario asociado a un autor existente.
+POST {{host}}/api/posts
+Content-Type: application/json
+
+{
+  "title": "Nueva reseña de novela",
+  "description": "Comentario rápido sobre una novela de ejemplo para probar la API.",
+  "category": "novela",
+  "authorId": {{authorId}}
+}
+
+### 10) ACTUALIZAR UN POST EXISTENTE
+# Modifica el contenido de un post ya creado, incluyendo título, descripción y categoría.
+PUT {{host}}/api/posts/{{postId}}
+Content-Type: application/json
+
+{
+  "title": "Título del post actualizado desde el .rest",
+  "description": "Descripción actualizada del post de prueba sobre libros.",
+  "category": "lectura",
+  "authorId": {{authorId}}
+}
+
+### 11) ELIMINAR UN POST POR ID
+# Elimina un post concreto de la base de datos utilizando su id.
+DELETE {{host}}/api/posts/{{postId}}
